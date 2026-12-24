@@ -170,3 +170,21 @@ with tab4:
         st.info("From **340,249 raw rows**, we removed **3,702 duplicates** (`1,133` exact + `2,569` cross-system `app`/`legacy_pos` duplicates) and **900 test orders**, converted **102,224 UTC timestamps** (`legacy_pos`) to IST (+5:30), standardized 13 city spelling variants, and linked **10,005 `-R` refund rows**—leaving **316,981 clean delivered orders**.")
     else:
         st.info("Try asking about **city profitability**, **overall contribution margin**, **A/B test lift & novelty**, **repeat & on-time rates**, or **data cleaning counts**!")
+
+# --- EXPANDER: 12 BUSINESS QUESTIONS QUICK REFERENCE (M3) ---
+with st.expander("📋 Quick Reference: All 12 Business Questions & Verified Answers (M3)"):
+    q_table = pd.DataFrame([
+        ("Q1", "Delivered orders after cleaning (all 16 weeks)", "316,981"),
+        ("Q2", "Net GMV by city since launch (ranked)", "1. Bengaluru (₹32.12M), 2. Mumbai (₹29.16M), 3. Gurugram (₹17.02M), 4. Hyderabad (₹16.82M)"),
+        ("Q3", "Share of orders since launch that are night orders (%)", "16.89% (29,343 night / 173,726 total)"),
+        ("Q4", "Average order value (GMV) since launch", "Night: ₹475.08 | Day: ₹575.30"),
+        ("Q5", "On-time % (delivered within promised minutes)", "Night: 80.31% | Day: 66.58%"),
+        ("Q6", "Contribution margin per order since launch", "Night: -₹21.52 | Day: +₹97.17"),
+        ("Q7", "City with most negative night contribution margin", "Hyderabad (-₹52.14 / order)"),
+        ("Q8", "Night repeat rate (2+ night orders since launch)", "85.72% (7,687 / 8,968 night customers)"),
+        ("Q9", "Refund rate (refunded GMV as % of GMV)", "Night: 2.72% | Day: 1.81%"),
+        ("Q10", "Duplicate order rows removed", "3,702 (1,133 exact + 2,569 cross-system)"),
+        ("Q11", "Raw rows with timestamps stamped in UTC", "102,224 (legacy_pos)"),
+        ("Q12", "Experiment: night orders per assigned user & % lift", "Free Delivery: 0.7467 vs Control: 0.6501 (+14.85% lift)")
+    ], columns=["#", "Business Question", "Verified Answer"])
+    st.dataframe(q_table, use_container_width=True, hide_index=True)
